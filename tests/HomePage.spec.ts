@@ -1,21 +1,43 @@
 import { test, expect } from '@playwright/test';
+import { HomePage } from '@pages/HomePage';
 
-test('Has title Demo shop', async ({ page }) => {
-  await page.goto('https://fasttrackit-test.netlify.app/');
-  await expect(page).toHaveTitle('Demo shop');
-});
+test.describe('Test Home Page', () => {
+  let home: HomePage;
 
-test('Has Search input and button displayed', async ({ page }) => {
-  await page.goto('https://fasttrackit-test.netlify.app/');
+  test.beforeEach(async ({ page }) => {
+    home = new HomePage(page);
+    await home.goto();
+  });
 
-  // Expect the search input and button to be visible.
-  await expect(page.getByPlaceholder('Search')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Search' })).toBeVisible();
-});
+  test('Has title Demo shop', async ({ page }) => {
+    await expect(page).toHaveTitle('Demo shop');
+  });
 
-test('Greeting msg is Hello Guest', async ({ page }) => {
-  await page.goto('https://fasttrackit-test.netlify.app/');
+  test('Has Search input and button displayed', async () => {
+    // Expect the search input and button to be visible.
+    await expect(home.searchInput).toBeVisible();
+    await expect(home.searchButton).toBeVisible();
+  });
 
-  // Expect the greeting message to be visible and have the correct text.
-  await expect(page.getByText('Hello guest!')).toBeVisible();
+  test('Greeting msg is Hello Guest', async () => {
+    // No one is logged in, so the shop shows the guest greeting.
+    await expect(home.guestGreeting).toBeVisible();
+  });
+
+  test('Sign-in control is available to guests', async () => {
+    await expect(home.signInButton).toBeVisible();
+  });
+
+  test('Header cart icon is displayed', async () => {
+    await expect(home.cartIcon).toBeVisible();
+  });
+
+  test('Product catalogue is displayed', async () => { // The catalogue renders at least one product card.
+    await expect(home.productCards.first()).toBeVisible();
+    expect(await home.productCards.count()).toBeGreaterThan(0);
+  });
+
+  test('A known product is listed in the catalogue', async () => {
+    await expect(home.productCard('Awesome Granite Chips')).toBeVisible();
+  });
 });
