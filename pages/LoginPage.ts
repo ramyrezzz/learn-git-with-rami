@@ -33,8 +33,12 @@ export class LoginPage {
     return this.page.getByRole('textbox', { name: 'Password' });
   }
 
-  private get submitButton(): Locator {
+  private get loginButton(): Locator {
     return this.page.getByRole('button', { name: 'Login' });
+  }
+
+  private get errorMessage(): Locator {
+    return this.page.locator('.error');
   }
 
   // --- Actions -----------------------------------------------------------
@@ -53,7 +57,7 @@ export class LoginPage {
     await this.signInButton.click();
     await this.usernameInput.fill(user.name);
     await this.passwordInput.fill(user.password);
-    await this.submitButton.click();
+    await this.loginButton.click();
   }
 
   /** Log the current user out, returning the shop to the guest state. */
@@ -71,5 +75,9 @@ export class LoginPage {
   /** The guest greeting shown while no one is logged in. */
   guestGreeting(): Locator {
     return this.page.getByText('Hello guest!');
+  }
+
+  getErrorMessage(): Locator {
+    return this.errorMessage;
   }
 }

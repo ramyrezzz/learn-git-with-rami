@@ -13,14 +13,12 @@ test.describe('Test Home Page', () => {
     await expect(page).toHaveTitle('Demo shop');
   });
 
-  test('Has Search input and button displayed', async () => {
-    // Expect the search input and button to be visible.
+  test('Has Search input and button displayed', async () => { // Expect the search input and button to be visible.
     await expect(home.searchInput).toBeVisible();
     await expect(home.searchButton).toBeVisible();
   });
 
-  test('Greeting msg is Hello Guest', async () => {
-    // No one is logged in, so the shop shows the guest greeting.
+  test('Greeting msg is Hello Guest', async () => { // No one is logged in, so the shop shows the guest greeting.
     await expect(home.guestGreeting).toBeVisible();
   });
 
@@ -39,5 +37,10 @@ test.describe('Test Home Page', () => {
 
   test('A known product is listed in the catalogue', async () => {
     await expect(home.productCard('Awesome Granite Chips')).toBeVisible();
+  });
+
+  test('Header cart icon is displayed even after searching for a product', async () => {
+    await home.searchButton.click();
+    await expect(home.cartIcon).toBeVisible();
   });
 });

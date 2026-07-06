@@ -52,7 +52,6 @@ export class HomePage {
   }
 
   // --- Actions -----------------------------------------------------------
-
   /** Open the shop's home page. */
   async goto(): Promise<void> {
     await this.page.goto('/');

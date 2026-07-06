@@ -33,6 +33,7 @@ export function createUsers(count: number, overrides: Partial<User> = {}): User[
 export const validUsers: User[] = [
   createUser({ name: 'dino', email: 'dino@b.com', password: 'choochoo' }),
   createUser({ name: 'beetle', email: 'beetle@b.com', password: 'choochoo' }),
+  createUser({ name: 'turtle', email: 'turtle@b.com', password: 'choochoo' }),
 ];
 
 /**
@@ -40,6 +41,14 @@ export const validUsers: User[] = [
  * The negative login test asserts each of these fails to authenticate.
  */
 export const invalidUsers: User[] = [
-  createUser({ name: 'beetle', email: 'beetle@b.com', password: 'buzzbuzz' }),
+  createUser({ name: 'beetle', email: 'beetle@b.com', password: 'wrongPassword' }),
+  createUser({ name: 'wrongUser', email: 'wrongUser@b.com', password: 'choochoo' }),
+];
+
+/**
+ * Accounts that should NOT be able to log in (Locked Account).
+ * The negative login test asserts each of these fails to authenticate.
+ */
+export const lockedUsers: User[] = [
   createUser({ name: 'locked', email: 'choochoo@b.com', password: 'choochoo' }),
 ];
