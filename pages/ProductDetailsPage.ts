@@ -23,6 +23,14 @@ export class ProductDetailsPage {
     await this.addToCartButton.click();
   }
 
+  /**
+   * Add the article with the given name to the basket straight from its card.
+   */
+  async addProductToCart(name: string): Promise<void> {
+    const card = await this.page.locator('.card', { has: this.page.getByRole('link', { name }) });
+    await card.locator('.fa-cart-plus').click();
+  }
+
   // --- State (locators the specs assert against) -------------------------
 
   /** The article's heading, e.g. to confirm we opened the right product. */

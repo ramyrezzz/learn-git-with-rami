@@ -29,7 +29,11 @@ export class ProductsPage {
   }
 
   private get cartBadge(): Locator {
-    return this.page.locator('.shopping_cart_badge');
+    return this.page.locator("a[href='#/cart'] .shopping_cart_badge");
+  }
+
+  private get wishlistBadge(): Locator {
+    return this.page.locator("a[href='#/wishlist'] .shopping_cart_badge");
   }
 
   /** The catalogue card for a product, matched by its visible name. */
