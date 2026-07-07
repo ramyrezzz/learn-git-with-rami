@@ -32,6 +32,17 @@ export class CartPage {
 
   /** The basket line for a given article, matched by its name link. */
   lineItem(name: string): Locator {
+    this.page.getByRole('link', { name });
+
+
     return this.page.getByRole('link', { name });
+  }
+
+  addToCartSuggestion(): Locator {
+    return this.page.getByText('How about adding some products in your cart?');
+  }
+
+  async removeItem(name: string): Promise<void> {
+    await this.page.locator('.row', { has: this.page.getByRole('link', { name }) }).locator('button .fa-trash').click();  
   }
 }

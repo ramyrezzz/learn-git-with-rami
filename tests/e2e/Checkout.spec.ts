@@ -12,6 +12,7 @@ if (!user) throw new Error('validUsers fixture is empty — a logged-in user is 
 
 // The article the shopper hunts down, adds to the basket and buys.
 const ARTICLE = 'Awesome Granite Chips';
+const ARTICLE2 = 'Awesome Metal Chair';
 
 test.describe('Checkout - end to end', () => {
   let context: BrowserContext;
@@ -66,5 +67,76 @@ test.describe('Checkout - end to end', () => {
 
     // 6. The order is confirmed.
     await expect(checkoutPage.confirmation()).toBeVisible();
+  });
+
+  test(`${user.name} logs in, adds an article to the basket and completes checkout (from product card)`, async () => {
+    // 1. Log in.
+    await loginPage.goto();
+    await loginPage.login(user);
+    await expect(loginPage.greeting(user)).toBeVisible();
+   
+    // 2. select product and add to basket directly from the product list
+    await productDetailsPage.addProductToCart(ARTICLE2);
+    await expect(productsPage.basketCount()).toHaveText('1');
+
+    // 3. Review the basket.
+    await productsPage.openCart();
+    await expect(cartPage.lineItem(ARTICLE2)).toBeVisible();
+    await cartPage.checkout();
+
+    // 4. Provide buyer details and finalise the order.
+    await checkoutPage.fillInformation(defaultCheckoutInfo);
+    await checkoutPage.continueToSummary();
+    await checkoutPage.completeOrder();
+
+    // 5. The order is confirmed.
+    await expect(checkoutPage.confirmation()).toBeVisible();
+  });
+
+  test(`${user.name} logs in, adds 2 articles to the basket and completes checkout (from product card)`, async () => {
+    // 1. Log in.
+    await loginPage.goto();
+    await loginPage.login(user);
+    await expect(loginPage.greeting(user)).toBeVisible();
+   
+    // 2. select products and add them to the basket directly from the product list
+    await productDetailsPage.addProductToCart(ARTICLE2);
+    await productDetailsPage.addProductToCart(ARTICLE);
+    await expect(productsPage.basketCount()).toHaveText('2');
+
+    // 3. Review the basket.
+    await productsPage.openCart();
+    await expect(cartPage.lineItem(ARTICLE2)).toBeVisible();
+    await expect(cartPage.lineItem(ARTICLE)).toBeVisible();
+    await cartPage.checkout();
+
+    // 4. Provide buyer details and finalise the order.
+    await checkoutPage.fillInformation(defaultCheckoutInfo);
+    await checkoutPage.continueToSummary();
+    await checkoutPage.completeOrder();
+
+    // 5. The order is confirmed.
+    await expect(checkoutPage.confirmation()).toBeVisible();
+  });
+
+  test(`${user.name} logs in, adds an article to the basket and removes the article from the basket`, async () => {
+    // 1. Log in.
+    await loginPage.goto();
+    await loginPage.login(user);
+    await expect(loginPage.greeting(user)).toBeVisible();
+
+    // 2. select product and add to basket directly from the product list
+    await productDetailsPage.addProductToCart(ARTICLE);
+    await expect(productsPage.basketCount()).toHaveText('1');
+
+    // 3. Review the basket.
+    await productsPage.openCart();
+    await expect(cartPage.lineItem(ARTICLE)).toBeVisible();
+    
+    // 4. Remove the article from the basket.
+    await cartPage.removeItem(ARTICLE);
+    await expect(productsPage.basketCount()).toBeHidden();
+    await expect(cartPage.addToCartSuggestion()).toBeVisible();
+  
   });
 });
