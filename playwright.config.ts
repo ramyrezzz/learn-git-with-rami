@@ -26,19 +26,28 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    /* API tests are browser-agnostic — run them once, not once per browser. */
+    {
+      name: 'api',
+      testDir: './tests/api',
+    },
+
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+      testIgnore: '**/tests/api/**',
     },
 
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
+      testIgnore: '**/tests/api/**',
     },
 
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
+      testIgnore: '**/tests/api/**',
     },
   ],
 });

@@ -6,7 +6,8 @@
     "paths": {
       "@objects/*": ["./objects/*"],
       "@data/*": ["./data/*"],
-      "@pages/*": ["./pages/*"]
+      "@pages/*": ["./pages/*"],
+      "@api/*": ["./api/*"]
     },
 
     "sourceMap": true,
