@@ -32,9 +32,6 @@ export class CartPage {
 
   /** The basket line for a given article, matched by its name link. */
   lineItem(name: string): Locator {
-    this.page.getByRole('link', { name });
-
-
     return this.page.getByRole('link', { name });
   }
 
