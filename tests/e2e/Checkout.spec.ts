@@ -137,6 +137,5 @@ test.describe('Checkout - end to end', () => {
     await cartPage.removeItem(ARTICLE);
     await expect(productsPage.basketCount()).toBeHidden();
     await expect(cartPage.addToCartSuggestion()).toBeVisible();
-  
   });
 });

@@ -25,6 +25,14 @@ export class PetApi {
     return this.request.put('pet', { data: pet });
   }
 
+  /** POST /pet — Updates a pet in the store with form data. */
+  updateForm(pet: Pet, headers?: Record<string, string>): Promise<APIResponse> {
+    return this.request.post(`pet/${pet.id}`, {
+      data: `name=${pet.name}&status=${pet.status}`,
+      headers: { ...headers },
+    });
+  }
+
   /** DELETE /pet/{petId} — remove a pet. */
   delete(id: number): Promise<APIResponse> {
     return this.request.delete(`pet/${id}`);

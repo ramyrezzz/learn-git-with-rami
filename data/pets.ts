@@ -27,3 +27,10 @@ export function createPet(overrides: Partial<Pet> = {}): Pet {
 export function createPets(count: number, overrides: Partial<Pet> = {}): Pet[] {
   return Array.from({ length: count }, () => createPet(overrides));
 }
+
+export const validPets: Pet[] = [
+  createPet({ name: 'Fido', status: 'available' }),
+  createPet({ name: 'Whiskers', status: 'pending' }),
+  createPet({ name: 'Rex', status: 'sold' }),
+  createPet({ name: 'Rex puffin', status: 'sold' , tags: [{ id: 1, name: 'tag1' }, { id: 2, name: 'tag2' }] }),
+];

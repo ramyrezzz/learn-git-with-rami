@@ -31,7 +31,6 @@ export default defineConfig({
       name: 'api',
       testDir: './tests/api',
     },
-
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
