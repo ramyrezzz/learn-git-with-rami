@@ -16,14 +16,20 @@
     "test:smoke": "npx playwright test tests/smoke",
     "test:smoke:headed": "npx playwright test tests/smoke --headed",
     "codegen": "npx playwright codegen",
-    "tc": "tsc --noEmit"
+    "tc": "tsc --noEmit",
+    "allure:generate": "allure generate ./allure-results --clean -o ./allure-report",
+    "allure:open": "allure open ./allure-report",
+    "allure:serve": "allure serve ./allure-results",
+    "allure:report": "npm run allure:generate && npm run allure:open"
   },
   "keywords": [],
   "author": "Rami Sharaiyri",
   "license": "ISC",
   "devDependencies": {
     "@playwright/test": "^1.60.0",
-    "@types/node": "^25.9.3"
+    "@types/node": "^25.9.3",
+    "allure-commandline": "^2.43.0",
+    "allure-playwright": "^3.10.2"
   },
   "dependencies": {
     "typescript": "^6.0.3"

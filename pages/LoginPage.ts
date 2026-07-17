@@ -1,5 +1,7 @@
 import type { Page, Locator } from '@playwright/test';
+import { expect } from '@playwright/test';
 import type { User } from '@objects/user';
+import * as allure from 'allure-js-commons';
 
 /**
  * Action-focused Page Object for the demo shop's authentication flow.
@@ -14,7 +16,9 @@ import type { User } from '@objects/user';
  * await expect(loginPage.greeting(user)).toBeVisible();
  */
 export class LoginPage {
-  constructor(private readonly page: Page) {}
+  constructor(private readonly page: Page) {
+    allure.epic('Login Page');
+  }
 
   // --- Locators (private: selectors never leak into tests) ---------------
   private get signInButton(): Locator {
@@ -45,7 +49,7 @@ export class LoginPage {
 
   /** Open the shop's home page. */
   async goto(): Promise<void> {
-    await this.page.goto('/');
+    await allure.step('Navigate to the home page', () => this.page.goto('/'));
   }
 
   /**
@@ -54,10 +58,18 @@ export class LoginPage {
    * attempt should look like.
    */
   async login(user: User): Promise<void> {
-    await this.signInButton.click();
-    await this.usernameInput.fill(user.name);
-    await this.passwordInput.fill(user.password);
-    await this.loginButton.click();
+    await allure.step(`Log in as ${user.name}`, async () => {
+      await allure.step('Click the sign-in button', () => this.signInButton.click());
+      await allure.step(`Fill the username ${user.name}`, () => this.usernameInput.fill(user.name));
+      await allure.step(`Fill the password ${user.password}`, () => this.passwordInput.fill(user.password));
+      await allure.step('Click the login button', () => this.loginButton.click());
+    });
+  }
+
+  async verifyLogin(user: User): Promise<void> {
+    await allure.step(`Verify that the greeting for ${user.name} is visible`, async () => {
+      await expect(this.greeting(user)).toBeVisible();
+    });
   }
 
   /** Log the current user out, returning the shop to the guest state. */

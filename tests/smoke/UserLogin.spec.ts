@@ -1,4 +1,5 @@
 import { test, expect, Page, BrowserContext } from '@playwright/test';
+import * as allure from 'allure-js-commons';
 import { LoginPage } from '@pages/LoginPage';
 import { validUsers, invalidUsers, lockedUsers } from '@data/users';
 
@@ -23,7 +24,7 @@ test.describe('User Login - valid credentials', () => {
   for (const user of validUsers) {
     test(`succeeds for ${user.name}`, async () => {
       await loginPage.login(user);
-      await expect(loginPage.greeting(user)).toBeVisible();
+      await loginPage.verifyLogin(user);
     });
   }
 });
