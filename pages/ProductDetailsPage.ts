@@ -37,4 +37,24 @@ export class ProductDetailsPage {
   title(name: string): Locator {
     return this.page.getByRole('heading', { name });
   }
+
+  /** Product image with descriptive alt text. */
+  image(productName: string): Locator {
+    return this.page.locator('img[alt*="' + productName + '"]');
+  }
+
+  /** Product description paragraph. */
+  description(): Locator {
+    return this.page.locator('p').first();
+  }
+
+  /** Price element (contains "EUR"). */
+  price(): Locator {
+    return this.page.locator('*', { hasText: /\d+\.\d{2}\s+EUR/ }).first();
+  }
+
+  /** Stock status indicator, e.g. "in stock". */
+  stockStatus(): Locator {
+    return this.page.locator('*', { hasText: /in stock/i }).first();
+  }
 }
